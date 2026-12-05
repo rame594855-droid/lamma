@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لمّة — نموذج أولي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, reassuring, precise — a service that brings a family back together
+   IDEA: two paths that meet — the brand mark is two arcs closing into one circle
+   PICTURE: an animated courtyard scene: a lost child, a signal, a path home to the meeting pin
+   COLOUR: deep emerald night, dome green, sunset sand-gold accent, coral only for alerts
+   TYPE: Readex Pro display, IBM Plex Sans Arabic body */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6ec,#081b18);--card:light-dark(#ffffff,#0f2723);--ink:light-dark(#10241f,#ecf3ef);--mute:light-dark(#5c6f68,#9db4ab);
+--em:#0b3d35;--g:#1f7a5c;--g2:light-dark(#e4f1ea,#143a32);--gold:#e0a63c;--sand:light-dark(#f3e6cc,#2a2a1c);--coral:#e0674f;--line:light-dark(#eadfca,#1f3d36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.1;margin:0;text-wrap:balance;font-weight:700}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:14px;border:0;padding:0 20px;font-weight:700;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 85% 0%,#1f7a5c 0%,#0b3d35 55%,#06241f 100%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M32 6l7 19 19 7-19 7-7 19-7-19-19-7 19-7z'/%3E%3Crect x='19' y='19' width='26' height='26' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");animation:drift 60s linear infinite}
+@keyframes drift{to{background-position:-640px 320px}}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.brand svg{width:52px;height:52px}
+.brand .wm{font-family:"Readex Pro";font-size:30px;font-weight:700;letter-spacing:0}
+.brand small{display:block;font-size:13px;color:#b9dccb}
+.hero h1{font-size:clamp(34px,4.6vw,52px)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#cfe6da;max-width:52ch;margin:14px 0 22px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;border:1px solid #ffffff33;border-radius:99px;padding:5px 12px;background:#ffffff0d}
+.scene{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px #00000040)}
+.arc1{transform-origin:32px 32px;animation:spinin 1.6s cubic-bezier(.2,.8,.2,1) both}
+.arc2{transform-origin:32px 32px;animation:spinin2 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spinin{from{transform:rotate(-140deg);opacity:0}}
+@keyframes spinin2{from{transform:rotate(140deg);opacity:0}}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.rise.d1{animation-delay:.15s}.rise.d2{animation-delay:.3s}.rise.d3{animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+.ping.b{animation-delay:.8s}.ping.c{animation-delay:1.6s}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.dash{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.sig{opacity:0;animation:sig 2.4s ease-out infinite}
+.sig.b{animation-delay:.3s}.sig.c{animation-delay:.6s}
+@keyframes sig{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero band"><div class="wrap hgrid">
+  <div>
+    <div class="brand rise">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path class="arc1" d="M32 6a26 26 0 0 0 0 52" fill="none" stroke="#e0a63c" stroke-width="7" stroke-linecap="round"/>
+        <path class="arc2" d="M32 58a26 26 0 0 0 0-52" fill="none" stroke="#7fd3b5" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="7" fill="#fff"/>
+      </svg>
+      <div><span class="wm">لمّة</span><small>Lamma · لمّ الشمل الآمن</small></div>
+    </div>
+    <h1 class="rise d1">من لحظة التيه إلى <em>لحظة اللقاء</em> في دقائق</h1>
+    <p class="rise d2">سوار برمز آمن، يمسحه من يجد التائه بكاميرا جواله، فيعرف نقطة اللقاء بلغته، ويصل البلاغ للأسرة دون كشف اسم أو رقم لأي طرف.</p>
+    <div class="chips rise d3"><span>بلا تطبيق</span><span>خمس لغات</span><span>أرقام مخفية</span><span>صلاحية تنتهي تلقائيًا</span></div>
+  </div>
+  <svg class="scene rise d2" id="scene" viewBox="0 0 560 380" role="img" aria-label="رسم متحرك: طفل تائه يُمسح سواره فيصل إشعار للأسرة ويسلك طريقه إلى نقطة اللقاء">
+    <defs>
+      <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8a69" stop-opacity=".35"/><stop offset="1" stop-color="#06241f" stop-opacity="0"/></linearGradient>
+      <linearGradient id="um" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ec"/><stop offset="1" stop-color="#d9cfb9"/></linearGradient>
+      <g id="arch"><path d="M0 120V40a30 30 0 0 1 60 0v80" fill="#ffffff10" stroke="#ffffff30" stroke-width="1.5"/></g>
+      <g id="umb"><path d="M-62 0Q0 -38 62 0Z" fill="url(#um)"/><path d="M-62 0Q0 -12 62 0" fill="none" stroke="#b8ac93" stroke-width="1.5"/><rect x="-2" y="0" width="4" height="70" fill="#d9cfb9"/></g>
+    </defs>
+    <rect x="0" y="0" width="560" height="380" rx="28" fill="#ffffff08" stroke="#ffffff18"/>
+    <g transform="translate(40 60)"><use href="#arch"/><use href="#arch" x="80"/><use href="#arch" x="160"/><use href="#arch" x="240"/><use href="#arch" x="320"/><use href="#arch" x="400"/></g>
+    <rect x="0" y="230" width="560" height="150" rx="0" fill="url(#gr)"/>
+    <g class="bob"><use href="#umb" x="110" y="150"/><use href="#umb" x="280" y="138"/><use href="#umb" x="450" y="150"/></g>
+    <path id="route" d="M120 318 C 200 300, 230 260, 300 280 S 410 300, 452 262" fill="none" stroke="#e0a63c" stroke-width="3" class="dash"/>
+    <!-- meeting pin -->
+    <g transform="translate(452 262)">
+      <circle r="14" fill="none" stroke="#e0a63c" stroke-width="2" class="ping"/>
+      <circle r="14" fill="none" stroke="#e0a63c" stroke-width="2" class="ping b"/>
+      <path d="M0 0c-14-18-18-24-18-32a18 18 0 0 1 36 0c0 8-4 14-18 32z" fill="#e0a63c" transform="translate(0 -4)"/>
+      <circle cy="-36" r="7" fill="#0b3d35"/>
+      <g transform="translate(24 8)"><circle r="9" fill="#7fd3b5"/><rect x="-9" y="10" width="18" height="22" rx="9" fill="#7fd3b5"/></g>
+      <g transform="translate(46 4)"><circle r="10" fill="#cfe6da"/><rect x="-10" y="12" width="20" height="26" rx="10" fill="#cfe6da"/></g>
+    </g>
+    <!-- finder phone with signal -->
+    <g transform="translate(250 196)">
+      <rect x="-20" y="-34" width="40" height="68" rx="9" fill="#06241f" stroke="#7fd3b5" stroke-width="2"/>
+      <rect x="-12" y="-22" width="24" height="24" rx="3" fill="#fff"/>
+      <path d="M-8-18h6v6h-6zM2-18h6v6h-6zM-8-8h6v6h-6zM3-7h4v4h-4z" fill="#0b3d35"/>
+      <path d="M26-30a22 22 0 0 1 0 30" fill="none" stroke="#7fd3b5" stroke-width="3" stroke-linecap="round" class="sig"/>
+      <path d="M34-40a34 34 0 0 1 0 50" fill="none" stroke="#7fd3b5" stroke-width="3" stroke-linecap="round" class="sig b"/>
+      <path d="M42-50a46 46 0 0 1 0 70" fill="none" stroke="#7fd3b5" stroke-width="3" stroke-linecap="round" class="sig c"/>
+    </g>
+    <!-- child walking the route, bracelet pulsing -->
+    <g>
+      <animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.25;.85;1" calcMode="linear"><mpath href="#route"/></animateMotion>
+      <circle r="10" fill="none" stroke="#e0a63c" stroke-width="2" class="ping c"/>
+      <circle cy="-20" r="8" fill="#fff"/>
+      <rect x="-8" y="-10" width="16" height="20" rx="8" fill="#fff"/>
+      <rect x="4" y="-2" width="8" height="5" rx="2" fill="#e0a63c"/>
+    </g>
+  </svg>
+</div></header>
+
+<style>
+.how{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.how h2{font-size:clamp(28px,3.4vw,38px)}
+.how p{margin:6px 0 0;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
+.col{display:flex;flex-direction:column;gap:12px}
+.lab{display:flex;gap:10px;align-items:center;font-weight:700}
+.num{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--g),var(--em));color:#fff;display:grid;place-items:center;font-family:"Readex Pro";flex:none;box-shadow:0 6px 16px -6px var(--g)}
+.who{color:var(--mute);font-weight:400;font-size:14px}
+.phone{position:relative;background:var(--card);border:1px solid var(--line);border-radius:34px;padding:34px 18px 20px;box-shadow:0 30px 60px -36px #0b3d3599,0 2px 0 #ffffff inset;min-height:560px;display:flex;flex-direction:column;gap:12px;transition:opacity .5s,transform .5s,filter .5s;overflow:hidden}
+.phone::before{content:"";position:absolute;top:12px;left:50%;width:72px;height:6px;border-radius:9px;background:var(--line);transform:translateX(-50%)}
+.phone.off{opacity:.5;filter:saturate(.3);transform:scale(.98)}
+.phone.live{animation:glow 1.6s ease-out}
+@keyframes glow{0%{box-shadow:0 0 0 0 #e0a63caa}100%{box-shadow:0 0 0 18px #e0a63c00}}
+.in{animation:slide .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slide{from{opacity:0;transform:translateY(24px)}}
+.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.f input,.f select{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);min-height:46px;transition:border-color .2s}
+.f input:focus,.f select:focus{border-color:var(--g);outline:none}
+.pri{background:linear-gradient(135deg,var(--g),var(--em));color:#fff;box-shadow:0 10px 20px -10px var(--g)}
+.gold{background:var(--gold);color:#2a1d00;box-shadow:0 10px 20px -10px var(--gold)}
+.small{font-size:13px;color:var(--mute);margin:0}
+.wb{position:relative;display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,var(--em),var(--g));color:#fff;border-radius:22px;padding:12px;overflow:hidden}
+.wb::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(120%);animation:shine 3.5s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(-120%)}}
+.qr{position:relative;background:#fff;padding:6px;border-radius:12px;flex:none;width:112px;height:112px;overflow:hidden}
+.qr img,.qr canvas{width:100%!important;height:100%!important}
+.qr .scan{position:absolute;inset-inline:0;height:3px;background:var(--gold);box-shadow:0 0 12px var(--gold);top:0;animation:scan 1.4s ease-in-out 2}
+@keyframes scan{50%{top:calc(100% - 3px)}}
+.wb b{display:block;font-family:"Readex Pro";font-size:17px}
+.wb span{font-size:13px;color:#cfe6da}
+.payload{font:13px/1.5 ui-monospace,monospace;background:var(--g2);border-radius:12px;padding:10px;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs button{min-height:36px;padding:0 12px;font-weight:500;background:var(--g2);color:var(--ink);border-radius:99px}
+.langs button[aria-pressed=true]{background:var(--em);color:#fff}
+.ver{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--g);background:var(--g2);border-radius:99px;padding:3px 10px;width:max-content}
+.ver::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g)}
+.meet{position:relative;background:var(--sand);border-radius:18px;padding:16px;overflow:hidden}
+.meet b{font-family:"Readex Pro";font-size:26px;display:block;color:var(--em)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .meet b{color:var(--gold)}}
+:root[data-theme=dark] .meet b{color:var(--gold)}
+.meet .pin{position:absolute;inset-inline-end:14px;top:50%;width:34px;height:34px;transform:translateY(-50%)}
+.note{border-inline-start:4px solid var(--coral);background:color-mix(in srgb,var(--coral) 10%,transparent);border-radius:0 10px 10px 0;padding:8px 12px;font-size:14px}
+.alert{position:relative;background:linear-gradient(135deg,#f2c060,var(--gold));color:#2a1d00;border-radius:20px;padding:16px;animation:drop .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) scale(.95)}}
+.alert h3{font-size:21px;margin-bottom:8px}
+.alert .bell{position:absolute;inset-inline-end:14px;top:14px;width:26px;height:26px;animation:ring 1s ease-in-out 2}
+@keyframes ring{20%{transform:rotate(18deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{opacity:.75}.kv dd{margin:0;font-weight:700}
+.timer{font-family:"Readex Pro";font-size:52px;color:var(--g);line-height:1;font-variant-numeric:tabular-nums}
+.empty{flex:1;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:20px}
+.empty svg{width:70px;height:70px;margin:0 auto 10px;display:block;opacity:.6}
+.ok{color:var(--g);font-weight:700;margin:0}
+.flow{position:absolute;top:48%;height:2px;width:20px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 12px);opacity:0;transition:opacity .4s}
+.flow.on{opacity:1}
+.flow.a{right:calc((100% - 40px)/3)}.flow.b{right:calc((100% - 40px)*2/3 + 20px)}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.phone{min-height:0}.flow{display:none}}
+</style>
+<section class="band" aria-label="التجربة"><div class="wrap">
+<div class="how"><div><h2>جرّبها بنفسك في ثلاث خطوات</h2><p>أنشئ الرمز، امسحه كأنك وجدت التائه، وشاهد البلاغ يصل للأسرة.</p></div></div>
+<div class="steps">
+  <span class="flow a" id="fa"></span><span class="flow b" id="fb"></span>
+
+  <div class="col">
+    <div class="lab"><span class="num">١</span>الأسرة تنشئ رمز السوار <span class="who">قبل الزيارة</span></div>
+    <form class="phone" id="mk">
+      <label class="f">اسم داخلي يراه أهله فقط
+        <input id="nick" value="جود" maxlength="30" required></label>
+      <label class="f">نقطة اللقاء المتفق عليها
+        <select id="meet"></select></label>
+      <label class="f">لغة صاحب السوار
+        <select id="wl"></select></label>
+      <label class="f">تنبيه صحي مختصر (اختياري)
+        <input id="hn" value="حساسية من الفول السوداني" maxlength="60"></label>
+      <label class="f">ينتهي الرمز في
+        <input id="exp" type="date" required></label>
+      <button class="pri" type="submit">أنشئ الرمز</button>
+      <div id="bandOut" hidden class="in">
+        <div class="wb"><div class="qr" id="qr"></div>
+          <div><b>إذا وجدتني امسح الرمز</b><span id="bandMeet"></span><br><span>Scan me if I'm lost</span></div></div>
+        <p class="small" style="margin-top:10px">ما يحمله الرمز فعلًا:</p>
+        <div class="payload" id="pl"></div>
+        <button class="gold" type="button" id="tryScan" style="margin-top:10px;width:100%">جرّب المسح</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="col">
+    <div class="lab"><span class="num">٢</span>شخص وجده يمسح السوار <span class="who">بكاميرا جواله، بلا تطبيق</span></div>
+    <div class="phone off" id="fd">
+      <div class="empty"><div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 20V8h12M44 8h12v12M56 44v12H44M20 56H8V44"/><path d="M8 32h48"/></svg>أنشئ الرمز أولًا، ثم اضغط «جرّب المسح».</div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="lab"><span class="num">٣</span>الأسرة يصلها البلاغ <span class="who">عبر قناة وسيطة</span></div>
+    <div class="phone off" id="fam">
+      <div class="empty"><div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 44V30a14 14 0 0 1 28 0v14l4 6H14z"/><path d="M27 54a5 5 0 0 0 10 0"/></svg>ينتظر البلاغ…</div></div>
+    </div>
+  </div>
+</div>
+<p class="small" style="margin-top:16px">بيانات تجريبية للعرض. الإبلاغ هنا محاكاة داخل الصفحة، وفي النسخة الفعلية يمر عبر خادم يخفي الأرقام.</p>
+</div></section>
+
+<style>
+.sec{background:var(--card);border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:20px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{border-radius:24px;padding:22px}
+.box h3{font-size:21px;margin-bottom:12px}
+.box ul{margin:0;padding-inline-start:20px}.box li{margin:5px 0}
+.bad{border:1.5px dashed color-mix(in srgb,var(--coral) 55%,var(--line))}
+.bad h3{color:var(--coral)}
+.good{background:linear-gradient(135deg,var(--em),var(--g));color:#fff}
+.good li{color:#e3f1ea}
+.paper{font:14px/1.6 ui-monospace,monospace;border-radius:12px;padding:12px;margin-bottom:12px}
+.bad .paper{background:var(--bg);border:1px solid var(--line)}
+.bad .paper mark{background:color-mix(in srgb,var(--coral) 25%,transparent);color:inherit;border-radius:4px;padding:0 3px}
+.good .paper{background:#ffffff14;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:26px}
+.ctl div{background:var(--bg);border-radius:18px;padding:16px 16px 18px;border-top:4px solid var(--gold);transition:transform .3s}
+.ctl div:hover{transform:translateY(-4px)}
+.ctl b{display:block;font-family:"Readex Pro";font-size:18px;margin-bottom:4px}
+.ctl span{font-size:15px;color:var(--mute)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.shown{opacity:1;transform:none}
+@media(max-width:700px){.cmp{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--em);color:#cfe6da;font-size:14px;text-align:center}
+</style>
+<section class="band sec"><div class="wrap">
+  <h2 class="reveal">لماذا هو أكثر أمانًا من البطاقة الورقية؟</h2>
+  <div class="cmp">
+    <div class="box bad reveal"><h3>البطاقة الورقية اليوم</h3>
+      <div class="paper">الاسم: <mark>جود محمد</mark> · العمر 7<br>جوال الأب: <mark>05X XXX XXXX</mark><br>الفندق: <mark>……</mark></div>
+      <ul><li>الاسم والرقم مكشوفان لأي شخص يقرأ البطاقة.</li><li>قد يُستغل الرقم في الاحتيال أو انتحال صفة.</li><li>لا يعرف من وجده أين يأخذه، ولا تصل الأسرة أي معلومة حتى يتصل أحد.</li></ul>
+    </div>
+    <div class="box good reveal"><h3>سوار لمّة</h3>
+      <div class="paper" id="goodPl">…/?f=…</div>
+      <ul><li>الرمز مجرد معرّف عشوائي، بلا اسم ولا رقم.</li><li>نقطة اللقاء تظهر فورًا بلغة من وجده.</li><li>البلاغ يصل للأسرة بموقع العثور دون أن يرى أي طرف رقم الآخر.</li></ul>
+    </div>
+  </div>
+  <div class="ctl">
+    <div class="reveal"><b>معرّف غير قابل للتخمين</b><span>128 بت عشوائية من مولّد آمن، فلا يمكن تجربة الرموز واحدًا تلو الآخر.</span></div>
+    <div class="reveal"><b>قناة وسيطة تخفي الأرقام</b><span>الخادم يوصل الرسالة، ولا يعطي رقم الأسرة لمن وجد التائه ولا العكس.</span></div>
+    <div class="reveal"><b>صلاحية تنتهي تلقائيًا</b><span>يتعطل الرمز بعد تاريخ نهاية الزيارة، فلا تبقى بيانات معلّقة.</span></div>
+    <div class="reveal"><b>حد للطلبات</b><span>تُحجب البلاغات المتكررة من نفس المصدر لمنع العبث والإزعاج.</span></div>
+    <div class="reveal"><b>نطاق رسمي ظاهر</b><span>الصفحة تعرض نطاقها الموثق ليتأكد من يمسح أن الرمز ليس رابط احتيال.</span></div>
+    <div class="reveal"><b>أقل قدر من البيانات</b><span>لا يُخزن إلا ما يلزم للّمّ: نقطة لقاء، وتنبيه صحي اختياري، ووسيلة تواصل مشفرة.</span></div>
+  </div>
+</div></section>
+<footer class="band">لمّة · الأمن السيبراني: باسم الحجيلي · مطور الويب: رامي الشراري · معرض ابتكر الحلول، الكلية التطبيقية بجامعة طيبة</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(RM){try{$('scene').pauseAnimations()}catch(e){}}
+const MEET=[
+ {ar:'باب السلام',en:'Bab As-Salam',ur:'باب السلام',id:'Gerbang Bab As-Salam',tr:'Bâbüsselâm Kapısı'},
+ {ar:'باب الملك فهد',en:'King Fahd Gate',ur:'شاہ فہد گیٹ',id:'Gerbang Raja Fahd',tr:'Kral Fahd Kapısı'},
+ {ar:'باب البقيع',en:'Al-Baqi Gate',ur:'باب البقیع',id:'Gerbang Al-Baqi',tr:'Bakî Kapısı'},
+ {ar:'باب الملك عبدالعزيز',en:'King Abdulaziz Gate',ur:'شاہ عبدالعزیز گیٹ',id:'Gerbang Raja Abdulaziz',tr:'Kral Abdülaziz Kapısı'}
+];
+const L={
+ ar:{n:'العربية',dir:'rtl',t:'وجدت شخصًا تائهًا؟',s:'شكرًا لك. أسرته اتفقت على اللقاء هنا:',h:'تنبيه صحي',w:'أين وجدته؟',b:'أبلغ أسرته الآن',p:'لن يظهر رقمك لهم ولا رقمهم لك.',c:'لا تستطيع الانتظار؟ سلّمه لأقرب رجل أمن أو مركز رعاية التائهين.',d:'تم إرسال البلاغ. ابق معه قرب المكان إن استطعت.',v:'نطاق موثّق'},
+ en:{n:'English',dir:'ltr',t:'Found someone who is lost?',s:'Thank you. Their family agreed to meet here:',h:'Health note',w:'Where did you find them?',b:'Notify the family now',p:'Your number stays hidden from them, and theirs from you.',c:'Can’t wait? Hand them to the nearest security officer or lost-persons center.',d:'Alert sent. Please stay nearby with them if you can.',v:'Verified domain'},
+ ur:{n:'اردو',dir:'rtl',t:'کیا آپ کو کوئی بچھڑا ہوا شخص ملا ہے؟',s:'شکریہ۔ ان کے گھر والوں نے یہاں ملنے کا طے کیا ہے:',h:'صحت سے متعلق نوٹ',w:'آپ کو یہ کہاں ملے؟',b:'ابھی گھر والوں کو اطلاع دیں',p:'آپ کا نمبر انہیں نظر نہیں آئے گا، نہ ان کا آپ کو۔',c:'انتظار نہیں کر سکتے؟ قریبی سیکیورٹی اہلکار یا گمشدہ افراد کے مرکز کے حوالے کریں۔',d:'اطلاع بھیج دی گئی۔ اگر ممکن ہو تو ان کے ساتھ قریب رہیں۔',v:'تصدیق شدہ ڈومین'},
+ id:{n:'Indonesia',dir:'ltr',t:'Menemukan orang yang terpisah?',s:'Terima kasih. Keluarganya sepakat bertemu di sini:',h:'Catatan kesehatan',w:'Di mana Anda menemukannya?',b:'Beri tahu keluarga sekarang',p:'Nomor Anda tidak terlihat oleh mereka, begitu pula sebaliknya.',c:'Tidak bisa menunggu? Serahkan ke petugas keamanan atau pusat orang hilang terdekat.',d:'Pemberitahuan terkirim. Tetaplah di dekatnya jika bisa.',v:'Domain terverifikasi'},
+ tr:{n:'Türkçe',dir:'ltr',t:'Kaybolmuş birini mi buldunuz?',s:'Teşekkürler. Ailesi burada buluşmak üzere anlaştı:',h:'Sağlık notu',w:'Onu nerede buldunuz?',b:'Aileye şimdi haber ver',p:'Numaranız onlara, onlarınki size gösterilmez.',c:'Bekleyemiyor musunuz? En yakın güvenlik görevlisine veya kayıp merkezine teslim edin.',d:'Bildirim gönderildi. Mümkünse yanında kalın.',v:'Doğrulanmış alan adı'}
+};
+const LOC=['الساحة الشمالية','الساحة الشرقية','الساحة الغربية','قرب باب السلام','قرب باب الملك فهد','قرب باب البقيع'];
+const LOC_EN=['North courtyard','East courtyard','West courtyard','Near Bab As-Salam','Near King Fahd Gate','Near Al-Baqi Gate'];
+const PIN='<svg class="pin" viewBox="0 0 34 34"><path d="M17 32C7 20 5 16 5 12a12 12 0 0 1 24 0c0 4-2 8-12 20z" fill="#e0a63c"/><circle cx="17" cy="12" r="5" fill="#0b3d35"/></svg>';
+const BELL='<svg class="bell" viewBox="0 0 64 64" fill="none" stroke="#2a1d00" stroke-width="5" stroke-linecap="round"><path d="M18 44V30a14 14 0 0 1 28 0v14l4 6H14z"/><path d="M27 54a5 5 0 0 0 10 0"/></svg>';
+
+$('meet').innerHTML=MEET.map((m,i)=>`<option value="${i}">${m.ar}</option>`).join('');
+$('wl').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+const d=new Date();d.setDate(d.getDate()+7);
+$('exp').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+let st=null,lang='ar',t0=0;
+function token(){const b=new Uint8Array(16);crypto.getRandomValues(b);const a='abcdefghijkmnpqrstuvwxyz23456789';let s='';for(const x of b)s+=a[x%32];return s}
+function live(el){el.classList.remove('off','live');void el.offsetWidth;el.classList.add('live')}
+
+$('mk').addEventListener('submit',e=>{
+  e.preventDefault();
+  st={nick:$('nick').value.trim()||'—',meet:+$('meet').value,wl:$('wl').value,hn:$('hn').value.trim(),exp:$('exp').value,tk:token()};
+  const url=`${location.origin}${location.pathname}?f=${st.tk}&m=${st.meet}`;
+  $('qr').innerHTML='';
+  try{new QRCode($('qr'),{text:url,width:200,height:200,colorDark:'#0b3d35',correctLevel:QRCode.CorrectLevel.M})}catch(err){$('qr').textContent='QR'}
+  const sc=document.createElement('span');sc.className='scan';$('qr').append(sc);
+  $('bandMeet').textContent='نقطة اللقاء: '+MEET[st.meet].ar;
+  $('pl').textContent=url;$('goodPl').textContent=url;
+  const bo=$('bandOut');bo.hidden=false;bo.classList.remove('in');void bo.offsetWidth;bo.classList.add('in');
+  $('fd').classList.add('off');$('fam').classList.add('off');
+  $('fa').classList.remove('on');$('fb').classList.remove('on');
+});
+$('tryScan').addEventListener('click',()=>{lang=st.wl;t0=performance.now();renderFinder();live($('fd'));$('fa').classList.add('on');$('fd').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})});
+
+function renderFinder(){
+  const T=L[lang],m=MEET[st.meet],mName=lang==='ar'?m.ar:m[lang];
+  const locs=lang==='ar'||lang==='ur'?LOC:LOC_EN;
+  $('fd').innerHTML=`<div class="in" dir="${T.dir}" style="display:flex;flex-direction:column;gap:12px;text-align:start">
+    <div class="langs" role="group">${Object.entries(L).map(([k,v])=>`<button type="button" data-l="${k}" aria-pressed="${k===lang}">${esc(v.n)}</button>`).join('')}</div>
+    <span class="ver">${esc(T.v)} · ${esc(location.hostname||'lamma')}</span>
+    <h3 style="font-size:24px">${esc(T.t)}</h3>
+    <div class="meet"><span class="small">${esc(T.s)}</span><b>${esc(mName)}</b>${PIN}</div>
+    ${st.hn?`<div class="note"><b>${esc(T.h)}:</b> ${esc(st.hn)}</div>`:''}
+    <label class="f">${esc(T.w)}<select id="where">${locs.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('')}</select></label>
+    <button class="pri" id="notify" type="button">${esc(T.b)}</button>
+    <p class="small">${esc(T.p)}</p>
+    <p class="small">${esc(T.c)}</p>
+    <p class="ok" id="sent" hidden>${esc(T.d)}</p>
+  </div>`;
+  $('fd').querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;renderFinder()}));
+  $('notify').addEventListener('click',notify);
+}
+
+function notify(){
+  const secs=Math.max(1,Math.round((performance.now()-t0)/1000));
+  const w=+$('where').value,now=new Date();
+  $('sent').hidden=false;$('notify').disabled=true;$('notify').style.opacity=.5;
+  const hh=now.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'});
+  $('fb').classList.add('on');
+  live($('fam'));
+  $('fam').innerHTML=`<div class="alert">${BELL}<h3>تم العثور على ${esc(st.nick)}</h3>
+    <dl class="kv"><dt>المكان</dt><dd>${esc(LOC[w])}</dd><dt>الوقت</dt><dd>${esc(hh)}</dd><dt>نقطة اللقاء</dt><dd>${esc(MEET[st.meet].ar)}</dd><dt>لغة المبلّغ</dt><dd>${esc(L[lang].n)}</dd></dl></div>
+    <button class="pri in" type="button" id="reply">رد عبر القناة الآمنة</button>
+    <p class="small">رقم المبلّغ مخفي. الرد يصل إليه رسالةً من الخادم دون كشف رقمك.</p>
+    <p class="ok" id="replied" hidden>وصلته رسالتك: «نحن في الطريق إلى ${esc(MEET[st.meet].ar)}».</p>
+    <div style="margin-top:auto;border-top:1px solid var(--line);padding-top:14px">
+      <span class="small">من المسح إلى وصول البلاغ</span>
+      <div class="timer"><span id="tv">0</span> ث</div>
+      <p class="small">مؤشر الأثر الأول في البطاقة: الهدف أقل من 5 دقائق.</p>
+      <p class="small">صلاحية الرمز حتى ${esc(st.exp)}، ثم يتعطل تلقائيًا.</p>
+    </div>`;
+  $('reply').addEventListener('click',()=>{$('replied').hidden=false});
+  const tv=$('tv');
+  if(RM){tv.textContent=secs;return}
+  const start=performance.now();
+  const tick=t=>{const k=Math.min(1,(t-start)/900);tv.textContent=Math.round(secs*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}
+
+const qp=new URLSearchParams(location.search);
+if(qp.get('f')){
+  const m=Math.min(MEET.length-1,Math.max(0,parseInt(qp.get('m'),10)||0));
+  st={nick:'صاحب السوار',meet:m,wl:'ar',hn:'',exp:'—',tk:qp.get('f').slice(0,40)};
+  const nl=(navigator.language||'ar').slice(0,2);lang=L[nl]?nl:'ar';
+  t0=performance.now();renderFinder();live($('fd'));$('fa').classList.add('on');
+  setTimeout(()=>$('fd').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}),300);
+}
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}},{threshold:.15}):null;
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';if(io&&!RM)io.observe(el);else el.classList.add('shown')});
+}
+</script>
+</body>
+</html>
