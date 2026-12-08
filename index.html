@@ -90,7 +90,7 @@ body.solo .phone::before{display:none}
     </div>
     <h1 class="rise d1">من لحظة التيه إلى <em>لحظة اللقاء</em> في دقائق</h1>
     <p class="rise d2">سوار برمز آمن، يمسحه من يجد التائه بكاميرا جواله، فيعرف نقطة اللقاء بلغته، ويصل البلاغ للأسرة دون كشف اسم أو رقم لأي طرف.</p>
-    <div class="chips rise d3"><span>بلا تطبيق</span><span>خمس لغات</span><span>بلا أرقام جوالات</span><span>صلاحية تنتهي تلقائيًا</span></div>
+    <div class="chips rise d3"><span>بلا تطبيق</span><span>5 لغات: العربية · English · اردو · Indonesia · Türkçe</span><span>بلا أرقام جوالات</span><span>صلاحية تنتهي تلقائيًا</span></div>
   </div>
   <svg class="scene rise d2" id="scene" viewBox="0 0 560 380" role="img" aria-label="رسم متحرك: طفل تائه يُمسح سواره فيصل إشعار للأسرة ويسلك طريقه إلى نقطة اللقاء">
     <defs>
@@ -247,7 +247,7 @@ body.solo .c3 .phone{padding-bottom:8px}
   </div>
 
   <div class="col c2">
-    <div class="lab"><span class="num">٢</span>شخص وجده يمسح السوار <span class="who">بكاميرا جواله، بلا تطبيق</span></div>
+    <div class="lab"><span class="num">٢</span>شخص وجده يمسح السوار <span class="who">بكاميرا جواله، بلا تطبيق، وبلغة جواله</span></div>
     <div class="phone off" id="fd">
       <div class="empty"><div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 20V8h12M44 8h12v12M56 44v12H44M20 56H8V44"/><path d="M8 32h48"/></svg>أنشئ الرمز أولًا، ثم امسحه بجوالك أو اضغط «جرّب المسح هنا».</div></div>
     </div>
@@ -297,7 +297,7 @@ footer{background:var(--em);color:#cfe6da;font-size:14px;text-align:center}
       <ul><li>الاسم والرقم مكشوفان لأي شخص يقرأ البطاقة.</li><li>قد يُستغل الرقم في الاحتيال أو انتحال صفة.</li><li>لا يعرف من وجده أين يأخذه، ولا تصل الأسرة أي معلومة حتى يتصل أحد.</li></ul>
     </div>
     <div class="box good reveal"><h3>سوار لمّة</h3>
-      <div class="paper" id="goodPl">…/?f=…</div>
+      <div class="paper" id="goodPl">https://rame594855-droid.github.io/lamma/?f=q5twjkspwgysnt6p5ec6pi3ij7&amp;m=0&amp;h=care</div><p class="small" style="color:#e3f1ea;margin:0 0 10px">هذا كل ما يحمله الرمز: معرّف عشوائي، ورقم نقطة اللقاء (m)، والتنبيه العام (h). لا اسم ولا رقم جوال.</p>
       <ul><li>الرمز مجرد معرّف عشوائي، بلا اسم ولا رقم.</li><li>نقطة اللقاء تظهر فورًا بلغة من وجده.</li><li>البلاغ يصل للأسرة بموقع العثور دون أن يرى أي طرف رقم الآخر.</li></ul>
     </div>
   </div>
@@ -1674,7 +1674,7 @@ $('tryScan').addEventListener('click',()=>{
 
 /* ========== ٢) صفحة من وجد التائه ========== */
 let F=null,lang=(()=>{const n=(navigator.language||'ar').slice(0,2);return L[n]?n:'ar'})();
-function fdBox(inner){live($('fd'));$('fd').innerHTML=`<div class="in" dir="${L[lang].dir}" style="display:flex;flex-direction:column;gap:12px;text-align:start"><div class="langs" role="group">${Object.entries(L).map(([k,v])=>`<button type="button" data-l="${k}" aria-pressed="${k===lang}">${esc(v.n)}</button>`).join('')}</div>${inner}</div>`;$('fd').querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;draw()}))}
+function fdBox(inner){live($('fd'));$('fd').innerHTML=`<div class="in" dir="${L[lang].dir}" style="display:flex;flex-direction:column;gap:12px;text-align:start"><div class="langs" role="group" aria-label="العربية، English، اردو، Indonesia، Türkçe">${Object.entries(L).map(([k,v])=>`<button type="button" data-l="${k}" aria-pressed="${k===lang}">${esc(v.n)}</button>`).join('')}</div>${inner}</div>`;$('fd').querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;draw()}))}
 function openFinder(tk,meet,hn){
   F={tk,meet:Math.min(MEET.length-1,Math.max(0,meet|0)),hn:HN[hn]?hn:'',t0:performance.now(),sent:false,valid:/^[a-z2-9]{26}$/.test(tk)};
   draw();
