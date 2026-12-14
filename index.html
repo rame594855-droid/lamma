@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لمّة — نموذج أولي</title>
+<title>لمّة — رمز آمن يجمع شمل الزائر بأسرته</title>
+<meta name="description" content="سوار برمز QR بلا اسم ولا رقم جوال. من يجد التائه يمسحه بكاميرا جواله، فيعرف نقطة اللقاء بلغته، ويصل البلاغ للأسرة خلال ثوانٍ.">
+<meta name="theme-color" content="#0b3d35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3d35'/%3E%3Cpath d='M32 10a22 22 0 0 0 0 44' fill='none' stroke='%23e0a63c' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 54a22 22 0 0 0 0-44' fill='none' stroke='%237fd3b5' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="لمّة">
+<meta property="og:title" content="لمّة — رمز آمن يجمع شمل الزائر بأسرته">
+<meta property="og:description" content="سوار برمز QR بلا اسم ولا رقم جوال · 5 لغات · بلا تطبيق. معرض ابتكر الحلول، الكلية التطبيقية بجامعة طيبة.">
+<meta property="og:url" content="https://rame594855-droid.github.io/lamma/">
+<meta property="og:image" content="https://rame594855-droid.github.io/lamma/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +41,11 @@ button{cursor:pointer;min-height:44px;border-radius:14px;border:0;padding:0 20px
 button:hover{transform:translateY(-2px)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* صفحة المسح وصفحة الأسرة تظهر من أول لحظة، بلا وميض للواجهة الكاملة */
+.m-finder .col.c2,.m-family .col.c3{display:flex!important}
+.m-finder #fd>.empty{visibility:hidden}
 </style>
+<script>(function(){var q=location.search,h=document.documentElement;if(/[?&]f=/.test(q))h.className+=' solo m-finder';else if(/[?&]family(=|&|$)/.test(q))h.className+=' solo m-family'})()</script>
 </head>
 <body>
 
@@ -68,14 +86,14 @@ button:hover{transform:translateY(-2px)}
 <style>
 /* Dedicated pages: a scanned bracelet (?f=) or the family phone (?family) shows only its own screen */
 .solobar{display:none}
-body.solo .solobar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--em);color:#fff;font-family:"Readex Pro";font-weight:700;font-size:20px}
-body.solo .solobar svg{width:34px;height:34px}
-body.solo header.hero,body.solo .how,body.solo .sec,body.solo footer,body.solo .flow,body.solo .lab,body.solo .solo-hide{display:none!important}
-body.solo section.band{padding:0}
-body.solo .steps{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}
-body.solo .col{display:none}body.solo .col.show{display:flex}
-body.solo .phone{min-height:calc(100vh - 58px);border:0;border-radius:0;box-shadow:none;padding:20px 16px 28px}
-body.solo .phone::before{display:none}
+.solo .solobar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--em);color:#fff;font-family:"Readex Pro";font-weight:700;font-size:20px}
+.solo .solobar svg{width:34px;height:34px}
+.solo header.hero,.solo .how,.solo .sec,.solo footer,.solo .flow,.solo .lab,.solo .solo-hide{display:none!important}
+.solo section.band{padding:0}
+.solo .steps{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}
+.solo .col{display:none}.solo .col.show{display:flex}
+.solo .phone{min-height:calc(100vh - 58px);border:0;border-radius:0;box-shadow:none;padding:20px 16px 28px}
+.solo .phone::before{display:none}
 </style>
 <div class="solobar" aria-hidden="false"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6a26 26 0 0 0 0 52" fill="none" stroke="#e0a63c" stroke-width="7" stroke-linecap="round"/><path d="M32 58a26 26 0 0 0 0-52" fill="none" stroke="#7fd3b5" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="#fff"/></svg><span>لمّة</span><span id="soloT" style="font-size:14px;font-weight:500;color:#cfe6da;margin-inline-start:auto"></span></div>
 <header class="hero band"><div class="wrap hgrid">
@@ -90,7 +108,7 @@ body.solo .phone::before{display:none}
     </div>
     <h1 class="rise d1">من لحظة التيه إلى <em>لحظة اللقاء</em> في دقائق</h1>
     <p class="rise d2">سوار برمز آمن، يمسحه من يجد التائه بكاميرا جواله، فيعرف نقطة اللقاء بلغته، ويصل البلاغ للأسرة دون كشف اسم أو رقم لأي طرف.</p>
-    <div class="chips rise d3"><span>بلا تطبيق</span><span>5 لغات: العربية · English · اردو · Indonesia · Türkçe</span><span>بلا أرقام جوالات</span><span>صلاحية تنتهي تلقائيًا</span></div>
+    <div class="chips rise d3"><span>بلا تطبيق</span><span>5 لغات: العربية · English · اردو · Indonesia · Türkçe</span><span>بلا أرقام جوالات</span><span>بلاغ للأسرة خلال ثوانٍ</span></div>
   </div>
   <svg class="scene rise d2" id="scene" viewBox="0 0 560 380" role="img" aria-label="رسم متحرك: طفل تائه يُمسح سواره فيصل إشعار للأسرة ويسلك طريقه إلى نقطة اللقاء">
     <defs>
@@ -212,13 +230,24 @@ body.solo .phone::before{display:none}
 .bc .qrbig img,.bc .qrbig canvas{width:100%!important;height:100%!important}
 .tpc{font:13px/1.5 ui-monospace,monospace;background:var(--g2);border-radius:10px;padding:8px;direction:ltr;text-align:left;overflow-wrap:anywhere}
 #famAlerts{display:flex;flex-direction:column;gap:10px}
-body.solo .col.c3{order:-1}
-body.solo .c1 .phone,body.solo .c3 .phone{min-height:0}
-body.solo .phone.live{animation:none}
-body.solo .c3 .phone{padding-bottom:8px}
+.solo .col.c3{order:-1}
+.solo .c1 .phone,.solo .c3 .phone{min-height:0}
+.solo .phone.live{animation:none}
+.solo .c3 .phone{padding-bottom:8px;min-height:calc(100dvh - 58px)}
 .kv dd[dir=ltr]{text-align:right}
-.solo-only{display:none}body.solo .solo-only{display:block}
+.solo-only{display:none}.solo .solo-only{display:block}
+.qr{cursor:zoom-in}
+.qrzoom{position:fixed;inset:0;z-index:50;background:#06241ff0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;cursor:zoom-out}
+.qrzoom[hidden]{display:none!important}
+.qrzoom .box2{background:#fff;border-radius:22px;padding:14px;width:min(86vw,70vh,440px);aspect-ratio:1}
+.qrzoom canvas{width:100%!important;height:100%!important;display:block}
+.qrzoom p{color:#fff;margin:0;text-align:center;font-weight:700}
+.qrzoom small{color:#cfe6da;display:block;font-weight:400}
+.vrow{display:flex;flex-direction:column;gap:2px}
+.ver.bad{display:block;width:auto;border-radius:12px;padding:8px 12px;overflow-wrap:anywhere;color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,transparent)}
+.ver.bad::before{background:var(--coral)}
 </style>
+<div class="qrzoom" id="qz" hidden role="dialog" aria-label="رمز السوار مكبّرًا"><div class="box2" id="qzq"></div><p><span id="qzc" dir="ltr"></span><small>امسحه بكاميرا جوال آخر · اضغط في أي مكان للإغلاق</small></p></div>
 <div class="how"><div><h2>جرّبها بنفسك في ثلاث خطوات</h2><p>أنشئ الرمز، وامسحه بكاميرا جوالك كأنك وجدت التائه، وشاهد البلاغ يصل للأسرة هنا.</p></div><span class="mode" id="mode"></span></div>
 <div class="steps">
   <span class="flow a" id="fa"></span><span class="flow b" id="fb"></span>
@@ -241,7 +270,7 @@ body.solo .c3 .phone{padding-bottom:8px}
         <p class="small" style="margin-top:10px">ما يحمله الرمز فعلًا:</p>
         <div class="payload" id="pl"></div>
         <div class="row2"><button class="gold" type="button" id="tryScan">جرّب المسح هنا</button><a class="ghostbtn" id="openF" href="#" target="_blank" rel="noopener">افتح صفحة المسح</a></div>
-        <p class="small" style="margin-top:8px">أو امسح الرمز بكاميرا جوالك الآن.</p>
+        <button class="ghostbtn" type="button" id="zoomBtn" style="width:100%;margin-top:8px;border:0">كبّر الرمز لمسحه بجوال آخر</button>
       </div>
     </form>
   </div>
@@ -254,7 +283,7 @@ body.solo .c3 .phone{padding-bottom:8px}
   </div>
 
   <div class="col c3">
-    <div class="lab"><span class="num">٣</span>الأسرة يصلها البلاغ <span class="who">عبر قناة سرية</span></div>
+    <div class="lab"><span class="num">٣</span>الأسرة يصلها البلاغ <span class="who">عبر قناة إشعار، بلا أرقام</span></div>
     <div class="phone off" id="fam">
       <div id="famAlerts"><div class="empty" id="famEmpty"><div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 44V30a14 14 0 0 1 28 0v14l4 6H14z"/><path d="M27 54a5 5 0 0 0 10 0"/></svg><span id="famEmptyT">ينتظر البلاغ…</span></div></div></div>
       <div class="mine" id="mine" hidden></div>
@@ -304,11 +333,37 @@ footer{background:var(--em);color:#cfe6da;font-size:14px;text-align:center}
   <div class="ctl">
     <div class="reveal"><b>معرّف غير قابل للتخمين</b><span>أكثر من 128 بت عشوائية من مولّد آمن، فلا يمكن تجربة الرموز واحدًا تلو الآخر.</span></div>
     <div class="reveal"><b>لا أرقام جوالات أصلًا</b><span>البلاغ يصل لجهاز الأسرة عبر قناة إشعار، ومن وجد الطفل لا يرى أي رقم ولا اسم.</span></div>
-    <div class="reveal"><b>صلاحية تنتهي تلقائيًا</b><span>يتعطل الرمز بعد تاريخ نهاية الزيارة، فلا تبقى بيانات معلّقة.</span></div>
+    <div class="reveal"><b>يعمل حتى بلا جوال</b><span>نقطة اللقاء وسطر التسليم لرجل الأمن ورقم الطوارئ 911 مطبوعة على السوار نفسه.</span></div>
     <div class="reveal"><b>حد للبلاغات</b><span>3 بلاغات كحد أقصى لكل رمز خلال 30 دقيقة، والبلاغ اختيارات ثابتة بلا نص حر، فلا يمكن إزعاج الأسرة أو إرسال روابط احتيالية لها.</span></div>
-    <div class="reveal"><b>نطاق رسمي ظاهر</b><span>الصفحة تعرض نطاقها الموثق ليتأكد من يمسح أن الرمز ليس رابط احتيال.</span></div>
-    <div class="reveal"><b>أقل قدر من البيانات</b><span>لا يُخزن إلا ما يلزم للّمّ: نقطة لقاء، وتنبيه صحي عام دون ذكر المرض، ووسيلة تواصل مشفرة. واسم صاحب السوار لا يظهر أبدًا مع نقطة اللقاء.</span></div>
+    <div class="reveal"><b>نطاق رسمي ظاهر</b><span>النطاق مطبوع على السوار ويظهر أعلى صفحة المسح، ليطابقه من يمسح ويتأكد أن الرمز ليس رابط احتيال.</span></div>
+    <div class="reveal"><b>أقل قدر من البيانات</b><span>لا يحمل الرمز إلا ما يلزم للّمّ: نقطة لقاء، وتنبيه صحي عام دون ذكر المرض. واسم صاحب السوار يبقى في جوال الأسرة ولا يظهر أبدًا مع نقطة اللقاء.</span></div>
   </div>
+</div></section>
+
+<style>
+.honest h2{margin-bottom:8px}
+.honest .lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.now{border:1.5px dashed color-mix(in srgb,var(--gold) 70%,var(--line))}
+.now h3{color:color-mix(in srgb,var(--gold) 75%,var(--ink))}
+</style>
+<section class="band sec honest"><div class="wrap">
+  <h2 class="reveal">بصراحة: ما في النموذج الآن، وما يضيفه التشغيل الفعلي</h2>
+  <p class="lead reveal">النموذج مبني ليُجرَّب حيًّا في المعرض. هذه حدوده كما هي، وما يسدّها في التشغيل الفعلي.</p>
+  <div class="cmp">
+    <div class="box now reveal"><h3>النموذج المعروض اليوم</h3><ul>
+      <li>البلاغ يمر عبر خدمة ntfy العامة، بقناة عرض واحدة لكل الأساور. من يعرف اسمها يستطيع قراءة البلاغات أو إرسال بلاغ مزيف.</li>
+      <li>حد البلاغات محفوظ في جوال من يمسح، فجوال آخر يبدأ العدّ من الصفر.</li>
+      <li>الرمز لا تنتهي صلاحيته، ولا يمكن إيقافه بعد.</li>
+      <li>الموقع على نطاق github.io المجاني.</li>
+    </ul></div>
+    <div class="box good reveal"><h3>التشغيل الفعلي</h3><ul>
+      <li>خادم يربط كل رمز بقناة سرية خاصة بأسرته، لا يدخلها إلا جوال الأسرة بمفتاح دخول.</li>
+      <li>صفحة المسح ترسل البلاغ للخادم فقط، فلا يعرف من يمسح اسم القناة ولا يستطيع الكتابة فيها.</li>
+      <li>الخادم يطبّق حد البلاغات لكل رمز مهما تعددت الأجهزة، ويوقف الرمز بعد نهاية الزيارة أو بطلب الأسرة.</li>
+      <li>نطاق سعودي رسمي مع HTTPS، مطبوع على السوار ليطابقه من يمسح.</li>
+    </ul></div>
+  </div>
+  <p class="small reveal" style="margin-top:14px">بنينا نسخة الخادم هذه وجرّبناها محليًا (Cloudflare Worker)، واخترنا للمعرض النسخة البسيطة لتبقى التجربة الحية مستقرة.</p>
 </div></section>
 <footer class="band">لمّة · الأمن السيبراني: باسم الحجيلي · مطور الويب: رامي الشراري · معرض ابتكر الحلول، الكلية التطبيقية بجامعة طيبة</footer>
 
@@ -1595,11 +1650,11 @@ const MEET=[
  {ar:'باب الملك عبدالعزيز',en:'King Abdulaziz Gate',ur:'شاہ عبدالعزیز گیٹ',id:'Gerbang Raja Abdulaziz',tr:'Kral Abdülaziz Kapısı'}
 ];
 const L={
- ar:{n:'العربية',dir:'rtl',t:'وجدت شخصًا تائهًا؟',s:'شكرًا لك. أسرته اتفقت على اللقاء هنا:',h:'تنبيه صحي',w:'أين وجدته؟',b:'أبلغ أسرته الآن',p:'لا يظهر لك أي اسم أو رقم، ولا يظهر رقمك لهم.',c:'لا تستطيع الانتظار؟ سلّمه لأقرب رجل أمن أو مركز رعاية التائهين.',d:'تم إبلاغ أسرته. ابق معه قرب المكان إن استطعت.',v:'نطاق موثّق',u:'أرسل تحديثًا للموقع',lim:'وصل هذا الرمز للحد الأعلى من البلاغات. سلّمه لأقرب رجل أمن أو مركز رعاية التائهين.',off:'تعذر الإرسال الآن، تأكد من الإنترنت وأعد المحاولة.',inv:'هذا الرمز غير صالح.'},
- en:{n:'English',dir:'ltr',t:'Found someone who is lost?',s:'Thank you. Their family agreed to meet here:',h:'Health note',w:'Where did you find them?',b:'Notify the family now',p:'You see no name or number, and they never see yours.',c:'Can’t wait? Hand them to the nearest security officer or lost-persons center.',d:'The family has been notified. Please stay nearby with them if you can.',v:'Verified domain',u:'Send a location update',lim:'This code has reached its report limit. Please hand them to the nearest security officer or lost-persons center.',off:'Couldn’t send right now. Check your connection and try again.',inv:'This code is not valid.'},
- ur:{n:'اردو',dir:'rtl',t:'کیا آپ کو کوئی بچھڑا ہوا شخص ملا ہے؟',s:'شکریہ۔ ان کے گھر والوں نے یہاں ملنے کا طے کیا ہے:',h:'صحت سے متعلق نوٹ',w:'آپ کو یہ کہاں ملے؟',b:'ابھی گھر والوں کو اطلاع دیں',p:'آپ کو کوئی نام یا نمبر نظر نہیں آئے گا، اور آپ کا نمبر انہیں نظر نہیں آئے گا۔',c:'انتظار نہیں کر سکتے؟ قریبی سیکیورٹی اہلکار یا گمشدہ افراد کے مرکز کے حوالے کریں۔',d:'گھر والوں کو اطلاع دے دی گئی۔ اگر ممکن ہو تو ان کے ساتھ قریب رہیں۔',v:'تصدیق شدہ ڈومین',u:'مقام کی تازہ اطلاع بھیجیں',lim:'اس کوڈ سے اطلاعات کی حد پوری ہو گئی ہے۔ براہ کرم قریبی سیکیورٹی اہلکار یا گمشدہ افراد کے مرکز کے حوالے کریں۔',off:'ابھی بھیجا نہیں جا سکا، انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔',inv:'یہ کوڈ درست نہیں۔'},
- id:{n:'Indonesia',dir:'ltr',t:'Menemukan orang yang terpisah?',s:'Terima kasih. Keluarganya sepakat bertemu di sini:',h:'Catatan kesehatan',w:'Di mana Anda menemukannya?',b:'Beri tahu keluarga sekarang',p:'Anda tidak melihat nama atau nomor, dan nomor Anda tidak terlihat oleh mereka.',c:'Tidak bisa menunggu? Serahkan ke petugas keamanan atau pusat orang hilang terdekat.',d:'Keluarga sudah diberi tahu. Tetaplah di dekatnya jika bisa.',v:'Domain terverifikasi',u:'Kirim pembaruan lokasi',lim:'Kode ini telah mencapai batas laporan. Serahkan ke petugas keamanan atau pusat orang hilang terdekat.',off:'Gagal mengirim. Periksa koneksi lalu coba lagi.',inv:'Kode ini tidak valid.'},
- tr:{n:'Türkçe',dir:'ltr',t:'Kaybolmuş birini mi buldunuz?',s:'Teşekkürler. Ailesi burada buluşmak üzere anlaştı:',h:'Sağlık notu',w:'Onu nerede buldunuz?',b:'Aileye şimdi haber ver',p:'Hiçbir isim veya numara görmezsiniz, sizin numaranız da onlara gösterilmez.',c:'Bekleyemiyor musunuz? En yakın güvenlik görevlisine veya kayıp merkezine teslim edin.',d:'Aileye haber verildi. Mümkünse yanında kalın.',v:'Doğrulanmış alan adı',u:'Konum güncellemesi gönder',lim:'Bu kod bildirim sınırına ulaştı. Lütfen en yakın güvenlik görevlisine veya kayıp merkezine teslim edin.',off:'Şu anda gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.',inv:'Bu kod geçersiz.'}
+ ar:{n:'العربية',dir:'rtl',t:'وجدت شخصًا تائهًا؟',s:'شكرًا لك. أسرته اتفقت على اللقاء هنا:',h:'تنبيه صحي',w:'أين وجدته؟',b:'أبلغ أسرته الآن',p:'لا يظهر لك أي اسم أو رقم، ولا يظهر رقمك لهم.',c:'لا تستطيع الانتظار؟ سلّمه لأقرب رجل أمن أو مركز رعاية التائهين.',d:'تم إبلاغ أسرته. ابق معه قرب المكان إن استطعت.',v:'الموقع الرسمي',vh:'طابقه مع النطاق المطبوع على السوار.',vx:'تنبيه: هذا ليس الموقع الرسمي. الرسمي هو',u:'أرسل تحديثًا للموقع',lim:'وصل هذا الرمز للحد الأعلى من البلاغات. سلّمه لأقرب رجل أمن أو مركز رعاية التائهين.',off:'تعذر الإرسال الآن، تأكد من الإنترنت وأعد المحاولة.',inv:'هذا الرمز غير صالح.'},
+ en:{n:'English',dir:'ltr',t:'Found someone who is lost?',s:'Thank you. Their family agreed to meet here:',h:'Health note',w:'Where did you find them?',b:'Notify the family now',p:'You see no name or number, and they never see yours.',c:'Can’t wait? Hand them to the nearest security officer or lost-persons center.',d:'The family has been notified. Please stay nearby with them if you can.',v:'Official site',vh:'Check it matches the domain printed on the band.',vx:'Warning: this is not the official site. The official one is',u:'Send a location update',lim:'This code has reached its report limit. Please hand them to the nearest security officer or lost-persons center.',off:'Couldn’t send right now. Check your connection and try again.',inv:'This code is not valid.'},
+ ur:{n:'اردو',dir:'rtl',t:'کیا آپ کو کوئی بچھڑا ہوا شخص ملا ہے؟',s:'شکریہ۔ ان کے گھر والوں نے یہاں ملنے کا طے کیا ہے:',h:'صحت سے متعلق نوٹ',w:'آپ کو یہ کہاں ملے؟',b:'ابھی گھر والوں کو اطلاع دیں',p:'آپ کو کوئی نام یا نمبر نظر نہیں آئے گا، اور آپ کا نمبر انہیں نظر نہیں آئے گا۔',c:'انتظار نہیں کر سکتے؟ قریبی سیکیورٹی اہلکار یا گمشدہ افراد کے مرکز کے حوالے کریں۔',d:'گھر والوں کو اطلاع دے دی گئی۔ اگر ممکن ہو تو ان کے ساتھ قریب رہیں۔',v:'سرکاری ویب سائٹ',vh:'اسے بینڈ پر چھپے ہوئے ڈومین سے ملائیں۔',vx:'انتباہ: یہ سرکاری ویب سائٹ نہیں ہے۔ سرکاری ویب سائٹ یہ ہے',u:'مقام کی تازہ اطلاع بھیجیں',lim:'اس کوڈ سے اطلاعات کی حد پوری ہو گئی ہے۔ براہ کرم قریبی سیکیورٹی اہلکار یا گمشدہ افراد کے مرکز کے حوالے کریں۔',off:'ابھی بھیجا نہیں جا سکا، انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔',inv:'یہ کوڈ درست نہیں۔'},
+ id:{n:'Indonesia',dir:'ltr',t:'Menemukan orang yang terpisah?',s:'Terima kasih. Keluarganya sepakat bertemu di sini:',h:'Catatan kesehatan',w:'Di mana Anda menemukannya?',b:'Beri tahu keluarga sekarang',p:'Anda tidak melihat nama atau nomor, dan nomor Anda tidak terlihat oleh mereka.',c:'Tidak bisa menunggu? Serahkan ke petugas keamanan atau pusat orang hilang terdekat.',d:'Keluarga sudah diberi tahu. Tetaplah di dekatnya jika bisa.',v:'Situs resmi',vh:'Cocokkan dengan domain yang tercetak di gelang.',vx:'Peringatan: ini bukan situs resmi. Situs resminya adalah',u:'Kirim pembaruan lokasi',lim:'Kode ini telah mencapai batas laporan. Serahkan ke petugas keamanan atau pusat orang hilang terdekat.',off:'Gagal mengirim. Periksa koneksi lalu coba lagi.',inv:'Kode ini tidak valid.'},
+ tr:{n:'Türkçe',dir:'ltr',t:'Kaybolmuş birini mi buldunuz?',s:'Teşekkürler. Ailesi burada buluşmak üzere anlaştı:',h:'Sağlık notu',w:'Onu nerede buldunuz?',b:'Aileye şimdi haber ver',p:'Hiçbir isim veya numara görmezsiniz, sizin numaranız da onlara gösterilmez.',c:'Bekleyemiyor musunuz? En yakın güvenlik görevlisine veya kayıp merkezine teslim edin.',d:'Aileye haber verildi. Mümkünse yanında kalın.',v:'Resmî site',vh:'Bileklikte basılı alan adıyla karşılaştırın.',vx:'Uyarı: bu resmî site değil. Resmî site:',u:'Konum güncellemesi gönder',lim:'Bu kod bildirim sınırına ulaştı. Lütfen en yakın güvenlik görevlisine veya kayıp merkezine teslim edin.',off:'Şu anda gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.',inv:'Bu kod geçersiz.'}
 };
 const HN={
  care:{ar:'يحتاج رعاية صحية',en:'Needs medical attention',ur:'طبی توجہ درکار ہے',id:'Membutuhkan perhatian medis',tr:'Tıbbi bakıma ihtiyacı var'},
@@ -1607,8 +1662,12 @@ const HN={
 };
 const LOC={
  ar:['الساحة الشمالية','الساحة الشرقية','الساحة الغربية','قرب باب السلام','قرب باب الملك فهد','قرب باب البقيع'],
- en:['North courtyard','East courtyard','West courtyard','Near Bab As-Salam','Near King Fahd Gate','Near Al-Baqi Gate']
+ en:['North courtyard','East courtyard','West courtyard','Near Bab As-Salam','Near King Fahd Gate','Near Al-Baqi Gate'],
+ ur:['شمالی صحن','مشرقی صحن','مغربی صحن','باب السلام کے قریب','شاہ فہد گیٹ کے قریب','باب البقیع کے قریب'],
+ id:['Halaman utara','Halaman timur','Halaman barat','Dekat Bab As-Salam','Dekat Gerbang Raja Fahd','Dekat Gerbang Al-Baqi'],
+ tr:['Kuzey avlusu','Doğu avlusu','Batı avlusu','Bâbüsselâm yakını','Kral Fahd Kapısı yakını','Bakî Kapısı yakını']
 };
+const OFFICIAL=(()=>{try{return new URL(SITE).hostname}catch(e){return ''}})();
 const PIN='<svg class="pin" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 32C7 20 5 16 5 12a12 12 0 0 1 24 0c0 4-2 8-12 20z" fill="#e0a63c"/><circle cx="17" cy="12" r="5" fill="#0b3d35"/></svg>';
 const BELL='<svg class="bell" viewBox="0 0 64 64" fill="none" stroke="#2a1d00" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M18 44V30a14 14 0 0 1 28 0v14l4 6H14z"/><path d="M27 54a5 5 0 0 0 10 0"/></svg>';
 
@@ -1665,6 +1724,16 @@ $('mk').addEventListener('submit',e=>{
   const bo=$('bandOut');bo.hidden=false;bo.classList.remove('in');void bo.offsetWidth;bo.classList.add('in');
   $('mkBtn').textContent='أنشئ رمزًا آخر';
 });
+/* تكبير الرمز على الشاشة ليُمسح بجوال آخر */
+function zoom(){
+  if(!cur)return;
+  drawQR($('qzq'),`${SITE}?f=${cur.tk}&m=${cur.meet}${cur.hn?'&h='+cur.hn:''}`,640);
+  $('qzc').textContent=code(cur.tk);$('qz').hidden=false;
+}
+$('zoomBtn').addEventListener('click',zoom);
+$('qr').addEventListener('click',zoom);
+$('qz').addEventListener('click',()=>{$('qz').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('qz').hidden=true});
 $('tryScan').addEventListener('click',()=>{
   if(!cur)return;
   openFinder(cur.tk,cur.meet,cur.hn);
@@ -1674,7 +1743,7 @@ $('tryScan').addEventListener('click',()=>{
 
 /* ========== ٢) صفحة من وجد التائه ========== */
 let F=null,lang=(()=>{const n=(navigator.language||'ar').slice(0,2);return L[n]?n:'ar'})();
-function fdBox(inner){live($('fd'));$('fd').innerHTML=`<div class="in" dir="${L[lang].dir}" style="display:flex;flex-direction:column;gap:12px;text-align:start"><div class="langs" role="group" aria-label="العربية، English، اردو، Indonesia، Türkçe">${Object.entries(L).map(([k,v])=>`<button type="button" data-l="${k}" aria-pressed="${k===lang}">${esc(v.n)}</button>`).join('')}</div>${inner}</div>`;$('fd').querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;draw()}))}
+function fdBox(inner){if(MODE==='finder')document.documentElement.lang=lang;live($('fd'));$('fd').innerHTML=`<div class="in" dir="${L[lang].dir}" style="display:flex;flex-direction:column;gap:12px;text-align:start"><div class="langs" role="group" aria-label="العربية، English، اردو، Indonesia، Türkçe">${Object.entries(L).map(([k,v])=>`<button type="button" data-l="${k}" aria-pressed="${k===lang}">${esc(v.n)}</button>`).join('')}</div>${inner}</div>`;$('fd').querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;draw()}))}
 function openFinder(tk,meet,hn){
   F={tk,meet:Math.min(MEET.length-1,Math.max(0,meet|0)),hn:HN[hn]?hn:'',t0:performance.now(),sent:false,valid:/^[a-z2-9]{26}$/.test(tk)};
   draw();
@@ -1682,8 +1751,9 @@ function openFinder(tk,meet,hn){
 function draw(){
   const T=L[lang];
   if(!F.valid){fdBox(`<h3 style="font-size:24px">${esc(T.t)}</h3><p class="note"><b>${esc(T.inv)}</b></p><div class="meet"><b style="font-size:20px">${esc(T.c)}</b></div>`);return}
-  const m=MEET[F.meet],mName=lang==='ar'?m.ar:m[lang],locs=LOC[lang==='ar'||lang==='ur'?'ar':'en'],n=recent(F.tk).length,full=n>=MAXR;
-  fdBox(`<span class="ver">${esc(T.v)} · ${esc(location.hostname||'lamma')}</span>
+  const m=MEET[F.meet],mName=lang==='ar'?m.ar:m[lang],locs=LOC[lang]||LOC.en,n=recent(F.tk).length,full=n>=MAXR;
+  const host=location.hostname,isOff=!!OFFICIAL&&host===OFFICIAL;
+  fdBox(`${isOff?`<div class="vrow"><span class="ver">${esc(T.v)} · <span dir="ltr">${esc(host)}</span></span><span class="small">${esc(T.vh)}</span></div>`:`<span class="ver bad">${esc(T.vx)} <span dir="ltr">${esc(OFFICIAL)}</span></span>`}
     <h3 style="font-size:24px">${esc(T.t)}</h3>
     <div class="meet"><span class="small">${esc(T.s)}</span><b>${esc(mName)}</b>${PIN}</div>
     ${HN[F.hn]?`<div class="note"><b>${esc(T.h)}:</b> ${esc(HN[F.hn][lang])}</div>`:''}
@@ -1707,12 +1777,15 @@ async function notify(){
   try{const r=await fetch(NTFY+'/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:`لمّة: تم العثور على صاحب الرمز ${code(F.tk)}`,message:msg,tags:['rotating_light'],priority:5})});ok=r.ok}catch(e){ok=false}
   if(ok||MODE==='show'){
     logReport(F.tk);F.sent=true;draw();$('fb').classList.add('on');
-    if(MODE==='show')showAlert({code:code(F.tk),place:LOC.ar[place],meet:MEET[F.meet].ar,n,secs,t:nowS()});
+    if(MODE==='show')showAlert({code:code(F.tk),place:LOC.ar[place],meet:MEET[F.meet].ar,n,secs,t:nowS()},[code(F.tk),LOC.ar[place],n,secs].join('|'));
   }else{$('fdErr').textContent=T.off;$('fdErr').hidden=false;btn.disabled=false;btn.style.opacity=1}
 }
 
 /* ========== ٣) جوال الأسرة ========== */
-function showAlert(a){
+/* منع تكرار التنبيه: نفس البلاغ قد يصل مرتين (من الصفحة نفسها ومن ntfy)، وntfy يعيد إرسال البلاغات القديمة عند إعادة الاتصال */
+const seen=new Set();
+function showAlert(a,key){
+  if(key){if(seen.has(key))return;seen.add(key)}
   const id='al-'+a.code;let el=$(id);
   if(!el){el=document.createElement('div');el.id=id;$('famAlerts').prepend(el)}
   $('famEmpty').hidden=true;
@@ -1731,12 +1804,27 @@ function listen(){
     es.onerror=()=>{$('famEmptyT').textContent='يعيد الاتصال…'};
     es.onmessage=ev=>{try{
       const j=JSON.parse(ev.data);if(j.event!=='message')return;
+      if(j.id){if(seen.has('id:'+j.id))return;seen.add('id:'+j.id)}
       const c=(String(j.title||'').match(/LM-[A-Z0-9]{4}/)||['—'])[0];
       const p=String(j.message||'').split(' · ');
       const n=(p[2]||'').match(/(\d+) من/),s=(p[3]||'').match(/(\d+)/);
-      showAlert({code:c,place:p[0]||'—',meet:(p[1]||'').replace('نقطة اللقاء: ','')||'—',n:n?+n[1]:1,secs:s?+s[1]:0,t:j.time||nowS()});
+      const a={code:c,place:p[0]||'—',meet:(p[1]||'').replace('نقطة اللقاء: ','')||'—',n:n?+n[1]:1,secs:s?+s[1]:0,t:j.time||nowS()};
+      showAlert(a,[a.code,a.place,a.n,a.secs].join('|'));
     }catch(e){}};
   }catch(e){}
+}
+
+/* جوال الأسرة في العرض: تفعيل الصوت (المتصفح لا يسمح به إلا بعد لمسة) وإبقاء الشاشة مضاءة */
+let armed=false,wl=null;
+async function keepAwake(){
+  try{if('wakeLock' in navigator&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');return true}}catch(e){}
+  return false;
+}
+async function arm(){
+  unlock();armed=true;
+  const awake=await keepAwake();
+  try{if(ac){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=1175;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.35);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}}catch(e){}
+  $('armBox').innerHTML=`<p class="ok">الصوت مفعّل، وستسمع نغمة عند وصول أي بلاغ.</p><p class="small">${awake?'ستبقى الشاشة مضاءة ما دامت هذه الصفحة مفتوحة.':'متصفحك لا يدعم إبقاء الشاشة مضاءة، فاضبط قفل الشاشة على «أبدًا» من إعدادات الجوال.'}</p>`;
 }
 
 /* ========== تشغيل حسب نوع الصفحة ========== */
@@ -1751,7 +1839,10 @@ if(MODE==='finder'){
 }else{
   if(MODE==='family'){
     solo(['c3'],'لمّة — جوال الأسرة','جوال الأسرة');
-    $('fam').insertAdjacentHTML('beforeend',`<p class="small" style="margin-top:auto">ليصلك التنبيه والجوال مقفل: نزّل تطبيق ntfy واشترك في القناة <b dir="ltr">${TOPIC}</b></p>`);
+    $('fam').insertAdjacentHTML('afterbegin',`<div id="armBox"><button type="button" class="gold" id="arm" style="width:100%;min-height:52px">اضغط هنا لتفعيل الصوت وإبقاء الشاشة مضاءة</button></div>`);
+    $('fam').insertAdjacentHTML('beforeend',`<p class="small" style="margin-top:auto">ليصلك التنبيه والجوال مقفل: افتح تطبيق ntfy المشترك في قناة العرض، وارفع الصوت.</p>`);
+    $('arm').addEventListener('click',arm);
+    document.addEventListener('visibilitychange',()=>{if(armed&&document.visibilityState==='visible')keepAwake()});
   }
   $('fam').classList.remove('off');
   listen();
