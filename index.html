@@ -1796,66 +1796,106 @@ function renderBandCanvas(item){
   const url=`${SITE}?f=${item.tk}&m=${item.meet}${item.hn?'&h='+item.hn:''}`;
   const hasH=!!(item.hn&&HN[item.hn]);
   const q=window.LammaQR(url),n=q.getModuleCount();
-  const W=384,mod=Math.max(4,Math.floor(248/n)),qs=mod*n,qx=Math.floor((W-qs)/2),qy=128;
-  const my=qy+qs+14,cy0=my+96+(hasH?46:0),H=cy0+84;
 
-  const c=document.createElement('canvas');c.width=W;c.height=H;
-  const x=c.getContext('2d');
-  x.fillStyle='#fff';x.fillRect(0,0,W,H);
-  x.fillStyle='#000';x.strokeStyle='#000';
+  // Draw the horizontal wristband first (Height 200px, Width ~1050px - with gap removed!)
+  const bh = 200;
+  // Part 1: QR + Gate Box (~480px)
+  // Part 2: Text block (~450px)
+  // Tight gap: 20px
+  const bw = 960;
 
-  x.lineWidth=4.5;x.lineCap='round';
-  x.beginPath();x.arc(W-34,30,15,Math.PI*0.5,Math.PI*1.5);x.stroke();
-  x.beginPath();x.arc(W-34,30,15,-Math.PI*0.5,Math.PI*0.5);x.stroke();
-  x.beginPath();x.arc(W-34,30,4,0,Math.PI*2);x.fill();
+  const hCanvas = document.createElement('canvas');
+  hCanvas.width = bw; hCanvas.height = bh;
+  const hx = hCanvas.getContext('2d');
 
-  x.textBaseline='middle';
-  x.direction='rtl';x.textAlign='right';x.font='700 23px "Readex Pro","IBM Plex Sans Arabic",sans-serif';
-  x.fillText('لمّة · Lamma',W-58,31);
-  x.direction='ltr';x.textAlign='left';x.font='700 18px ui-monospace,monospace';
-  x.fillText(code(item.tk),14,31);
+  // Background
+  hx.fillStyle = '#fbf6ec';
+  hx.fillRect(0, 0, bw, bh);
 
-  x.fillRect(14,56,W-28,2);
+  // 1. QR Code Box (Left side of band)
+  const qrX = 30, qrY = 20, qrS = 160;
+  hx.fillStyle = '#fff';
+  hx.fillRect(qrX - 10, qrY - 10, qrS + 20, qrS + 20);
+  hx.fillStyle = '#000';
+  const mod = Math.max(3, Math.floor(qrS / n)), actualS = mod * n;
+  const offX = qrX + Math.floor((qrS - actualS)/2), offY = qrY + Math.floor((qrS - actualS)/2);
+  for(let r=0; r<n; r++) for(let k=0; k<n; k++) if(q.isDark(r,k)) hx.fillRect(offX + k*mod, offY + r*mod, mod, mod);
 
-  x.textAlign='center';
-  x.direction='rtl';x.font='700 23px "Readex Pro","IBM Plex Sans Arabic",sans-serif';
-  x.fillText('إذا وجدتني امسح الرمز',W/2,82);
-  x.direction='ltr';x.font='700 15px system-ui,sans-serif';
-  x.fillText("Scan me if I'm lost",W/2,110);
+  // Vertical Code text next to QR
+  hx.save();
+  hx.translate(qrX - 18, qrY + qrS - 10);
+  hx.rotate(-Math.PI/2);
+  hx.font = '700 18px ui-monospace, monospace';
+  hx.fillStyle = '#0b3d35';
+  hx.fillText(code(item.tk), 0, 0);
+  hx.restore();
 
-  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(qx+k*mod,qy+r*mod,mod,mod);
+  // 2. Golden Meeting Point Box
+  const boxX = qrX + qrS + 35, boxY = 18, boxW = 280, boxH = 164;
+  hx.fillStyle = '#e0a63c';
+  // Rounded rect
+  hx.beginPath();
+  hx.roundRect ? hx.roundRect(boxX, boxY, boxW, boxH, 16) : hx.fillRect(boxX, boxY, boxW, boxH);
+  hx.fill();
 
-  x.lineWidth=2.5;x.strokeRect(14,my,W-28,82);
-  x.direction='rtl';x.font='700 14px "IBM Plex Sans Arabic",sans-serif';
-  x.fillText('نقطة اللقاء · Meeting Point',W/2,my+17);
-  x.font='700 25px "Readex Pro","IBM Plex Sans Arabic",sans-serif';
-  x.fillText(MEET[item.meet].ar,W/2,my+45);
-  x.direction='ltr';x.font='700 15px system-ui,sans-serif';
-  x.fillText(MEET[item.meet].en,W/2,my+69);
+  hx.fillStyle = '#0b3d35';
+  hx.direction = 'rtl'; hx.textAlign = 'center';
+  hx.font = '700 16px "IBM Plex Sans Arabic", sans-serif';
+  hx.fillText('نقطة اللقاء', boxX + boxW/2, boxY + 40);
+  hx.font = '700 36px "Readex Pro", sans-serif';
+  hx.fillText(MEET[item.meet].ar, boxX + boxW/2, boxY + 95);
+  hx.font = '700 20px "Readex Pro", sans-serif';
+  hx.fillText('طوارئ 911', boxX + boxW/2, boxY + 138);
 
-  if(hasH){
-    const hy=my+96;
-    x.fillRect(14,hy,W-28,34);
-    x.fillStyle='#fff';x.direction='rtl';
-    x.font='700 16px "IBM Plex Sans Arabic",sans-serif';
-    x.fillText('تنبيه صحي: '+HN[item.hn].ar,W/2,hy+17);
-    x.fillStyle='#000';
+  // 3. Instruction Text (Directly after the box, ZERO red gap!)
+  const textX = boxX + boxW + 40;
+  hx.fillStyle = '#0b3d35';
+  hx.direction = 'rtl'; hx.textAlign = 'right';
+
+  hx.font = '700 34px "Readex Pro", sans-serif';
+  hx.fillText('إذا وجدتني امسح الرمز', bw - 40, 52);
+
+  hx.font = '700 22px "IBM Plex Sans Arabic", sans-serif';
+  hx.fillText('سلّمني لأقرب رجل أمن أو مركز رعاية التائهين', bw - 40, 92);
+
+  hx.direction = 'ltr'; hx.textAlign = 'right';
+  hx.font = '500 14px system-ui, sans-serif';
+  hx.fillStyle = '#5c6f68';
+  hx.fillText("Scan me if I'm lost · Pindai jika saya hilang · Kaybolursam beni tarayın", bw - 40, 126);
+
+  hx.font = '700 15px ui-monospace, monospace';
+  hx.fillStyle = '#0b3d35';
+  hx.fillText('Official: ' + (OFFICIAL || 'rame594855-droid.github.io'), bw - 40, 155);
+
+  // 4. Now ROTATE 90 degrees to feed along the 384px PT-210 roll!
+  const targetW = 384;
+  const targetH = Math.floor(bw * (targetW / bh));
+
+  const finalCanvas = document.createElement('canvas');
+  finalCanvas.width = targetW;
+  finalCanvas.height = targetH;
+  const fx = finalCanvas.getContext('2d');
+
+  fx.save();
+  fx.translate(targetW, 0);
+  fx.rotate(Math.PI / 2);
+  // draw the horizontal canvas scaled to targetH x targetW
+  fx.drawImage(hCanvas, 0, 0, targetH, targetW);
+  fx.restore();
+
+  // Dither/threshold to crisp black and white for thermal paper
+  const imgData = fx.getImageData(0, 0, targetW, targetH);
+  const d = imgData.data;
+  for(let i=0; i<d.length; i+=4){
+    const lum = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+    const val = lum < 170 ? 0 : 255;
+    d[i] = d[i+1] = d[i+2] = val;
   }
+  fx.putImageData(imgData, 0, 0);
 
-  x.direction='rtl';x.font='700 14px "IBM Plex Sans Arabic",sans-serif';
-  x.fillText('سلّمني لأقرب رجل أمن أو مركز رعاية التائهين',W/2,cy0+12);
-  x.font='700 16px "Readex Pro","IBM Plex Sans Arabic",sans-serif';
-  x.fillText('طوارئ 911  |  Emergency 911',W/2,cy0+36);
-  x.direction='ltr';x.font='12px ui-monospace,monospace';
-  x.fillText('Official: '+(OFFICIAL||'rame594855-droid.github.io'),W/2,cy0+58);
-
-  x.setLineDash([6,5]);x.lineWidth=1.5;
-  x.beginPath();x.moveTo(14,H-10);x.lineTo(W-14,H-10);x.stroke();
-  x.setLineDash([]);
-
-  lastCanvas=c;
-  $('printImg').src=c.toDataURL('image/png');
-  return c;
+  lastCanvas = finalCanvas;
+  $('printImg').src = finalCanvas.toDataURL('image/png');
+  return finalCanvas;
 }
 async function btWrite(bytes){
   const ack=!!btChar.properties.write;
