@@ -247,6 +247,20 @@ button:hover{transform:translateY(-2px)}
 .ver.bad{display:block;width:auto;border-radius:12px;padding:8px 12px;overflow-wrap:anywhere;color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,transparent)}
 .ver.bad::before{background:var(--coral)}
 </style>
+<style>
+.printbox{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:8px}
+.autochk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);cursor:pointer;user-select:none}
+.autochk input{width:18px;height:18px;accent-color:var(--g);cursor:pointer}
+.pstat{font-size:12px;color:var(--mute);margin:0}
+#printBand{display:none}
+@media print{
+  html.printing-band,html.printing-band body{background:#fff!important;margin:0!important;padding:0!important}
+  html.printing-band body>*:not(#printBand){display:none!important}
+  html.printing-band #printBand{display:block!important;width:54mm;margin:0 auto;padding:1.5mm 0}
+  html.printing-band #printImg{display:block;width:100%;height:auto;image-rendering:pixelated}
+}
+</style>
+<div id="printBand" aria-hidden="true"><img id="printImg" alt=""></div>
 <div class="qrzoom" id="qz" hidden role="dialog" aria-label="رمز السوار مكبّرًا"><div class="box2" id="qzq"></div><p><span id="qzc" dir="ltr"></span><small>امسحه بكاميرا جوال آخر · اضغط في أي مكان للإغلاق</small></p></div>
 <div class="how"><div><h2>جرّبها بنفسك في ثلاث خطوات</h2><p>أنشئ الرمز، وامسحه بكاميرا جوالك كأنك وجدت التائه، وشاهد البلاغ يصل للأسرة هنا.</p></div><span class="mode" id="mode"></span></div>
 <div class="steps">
@@ -271,6 +285,17 @@ button:hover{transform:translateY(-2px)}
         <div class="payload" id="pl"></div>
         <div class="row2"><button class="gold" type="button" id="tryScan">جرّب المسح هنا</button><a class="ghostbtn" id="openF" href="#" target="_blank" rel="noopener">افتح صفحة المسح</a></div>
         <button class="ghostbtn" type="button" id="zoomBtn" style="width:100%;margin-top:8px;border:0">كبّر الرمز لمسحه بجوال آخر</button>
+        <div class="printbox">
+          <div class="row2" style="margin-top:0">
+            <button class="pri" type="button" id="printBtn">اطبع السوار (58mm)</button>
+            <button class="ghostbtn" type="button" id="btBtn" style="border:0">ربط طابعة بلوتوث</button>
+          </div>
+          <div class="row2" style="margin-top:0;align-items:center">
+            <label class="autochk"><input type="checkbox" id="autoPrint"> طباعة تلقائية عند إنشاء الرمز</label>
+            <button class="ghostbtn" type="button" id="saveStripBtn" style="border:0;min-height:38px;font-size:13px">حفظ صورة 58mm</button>
+          </div>
+          <p class="pstat" id="printStatus" hidden></p>
+        </div>
       </div>
     </form>
   </div>
@@ -1723,6 +1748,8 @@ $('mk').addEventListener('submit',e=>{
   $('pl').textContent=url;$('goodPl').textContent=url;$('openF').href=url;
   const bo=$('bandOut');bo.hidden=false;bo.classList.remove('in');void bo.offsetWidth;bo.classList.add('in');
   $('mkBtn').textContent='أنشئ رمزًا آخر';
+  renderBandCanvas(cur);
+  if($('autoPrint').checked)setTimeout(()=>printStrip(),120);
 });
 /* تكبير الرمز على الشاشة ليُمسح بجوال آخر */
 function zoom(){
@@ -1849,6 +1876,210 @@ if(MODE==='finder'){
 }
 
 const io=('IntersectionObserver' in window)?new IntersectionObserver(es2=>{for(const e of es2)if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}},{threshold:.15}):null;
+/* ========== طباعة السوار الحرارية (GOOJPRT PT-210 / 58mm) ========== */
+let lastCanvas=null,btChar=null,btDev=null,btBusy=false;
+const PT_SERVICES=[
+  'e7810a71-73ae-499d-8c15-faa9aef0c3f2',
+  '49535343-fe7d-4ae5-8fa9-9fafd205e455',
+  '0000ff00-0000-1000-8000-00805f9b34fb',
+  '0000ffe0-0000-1000-8000-00805f9b34fb',
+  '0000fff0-0000-1000-8000-00805f9b34fb',
+  '0000fee7-0000-1000-8000-00805f9b34fb',
+  '0000ae30-0000-1000-8000-00805f9b34fb',
+  '0000ae00-0000-1000-8000-00805f9b34fb',
+  '000018f0-0000-1000-8000-00805f9b34fb',
+  'bef8d6c9-9c21-4c9e-b632-bd58c1009f9f'
+];
+function setPrintStatus(txt,isErr){
+  const el=$('printStatus');
+  if(!txt){el.hidden=true;return}
+  el.textContent=txt;el.style.color=isErr?'var(--coral)':'var(--g)';el.hidden=false;
+}
+function renderBandCanvas(item){
+  if(!item)return null;
+  const url=`${SITE}?f=${item.tk}&m=${item.meet}${item.hn?'&h='+item.hn:''}`;
+  const hasH=!!(item.hn&&HN[item.hn]);
+  const q=window.LammaQR(url),n=q.getModuleCount();
+  /* هامش أبيض حول الباركود لا يقل عن 4 وحدات فوقه وتحته، حتى تقرأه الكاميرا من الورق الحراري */
+  const W=384,mod=Math.max(4,Math.floor(248/n)),qs=mod*n,qx=Math.floor((W-qs)/2),qy=Math.max(140,116+mod*4);
+  const my=qy+qs+mod*4,cy0=my+96+(hasH?46:0),H=cy0+84;
+
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  x.fillStyle='#000';x.strokeStyle='#000';
+
+  // شعار لمّة + الكود القصير
+  x.lineWidth=4.5;x.lineCap='round';
+  x.beginPath();x.arc(W-34,30,15,Math.PI*0.5,Math.PI*1.5);x.stroke();
+  x.beginPath();x.arc(W-34,30,15,-Math.PI*0.5,Math.PI*0.5);x.stroke();
+  x.beginPath();x.arc(W-34,30,4,0,Math.PI*2);x.fill();
+
+  x.textBaseline='middle';
+  x.direction='rtl';x.textAlign='right';x.font='700 23px "Readex Pro","IBM Plex Sans Arabic",sans-serif';
+  x.fillText('لمّة · Lamma',W-58,31);
+  x.direction='ltr';x.textAlign='left';x.font='700 18px ui-monospace,monospace';
+  x.fillText(code(item.tk),14,31);
+
+  x.fillRect(14,56,W-28,2);
+
+  // العنوان
+  x.textAlign='center';
+  x.direction='rtl';x.font='700 23px "Readex Pro","IBM Plex Sans Arabic",sans-serif';
+  x.fillText('إذا وجدتني امسح الرمز',W/2,82);
+  x.direction='ltr';x.font='700 15px system-ui,sans-serif';
+  x.fillText("Scan me if I'm lost",W/2,107);
+
+  // الباركود بدون تنعيم حواف
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(qx+k*mod,qy+r*mod,mod,mod);
+
+  // نقطة اللقاء (بلا اسم صاحب السوار)
+  x.lineWidth=2.5;x.strokeRect(14,my,W-28,82);
+  x.direction='rtl';x.font='700 14px "IBM Plex Sans Arabic",sans-serif';
+  x.fillText('نقطة اللقاء · Meeting Point',W/2,my+17);
+  x.font='700 25px "Readex Pro","IBM Plex Sans Arabic",sans-serif';
+  x.fillText(MEET[item.meet].ar,W/2,my+45);
+  x.direction='ltr';x.font='700 15px system-ui,sans-serif';
+  x.fillText(MEET[item.meet].en,W/2,my+69);
+
+  if(hasH){
+    const hy=my+96;
+    x.fillRect(14,hy,W-28,34);
+    x.fillStyle='#fff';x.direction='rtl';
+    x.font='700 16px "IBM Plex Sans Arabic",sans-serif';
+    x.fillText('تنبيه صحي: '+HN[item.hn].ar,W/2,hy+17);
+    x.fillStyle='#000';
+  }
+
+  x.direction='rtl';x.font='700 14px "IBM Plex Sans Arabic",sans-serif';
+  x.fillText('سلّمني لأقرب رجل أمن أو مركز رعاية التائهين',W/2,cy0+12);
+  x.font='700 16px "Readex Pro","IBM Plex Sans Arabic",sans-serif';
+  x.fillText('طوارئ 911  |  Emergency 911',W/2,cy0+36);
+  x.direction='ltr';x.font='12px ui-monospace,monospace';
+  x.fillText('Official: '+(OFFICIAL||'rame594855-droid.github.io/lamma'),W/2,cy0+58);
+
+  // خط قص
+  x.setLineDash([6,5]);x.lineWidth=1.5;
+  x.beginPath();x.moveTo(14,H-10);x.lineTo(W-14,H-10);x.stroke();
+  x.setLineDash([]);
+
+  lastCanvas=c;
+  $('printImg').src=c.toDataURL('image/png');
+  return c;
+}
+async function btWrite(bytes){
+  let chunk=64,i=0;
+  while(i<bytes.length){
+    const slice=bytes.slice(i,i+chunk);
+    try{
+      if(btChar.properties.writeWithoutResponse)await btChar.writeValueWithoutResponse(slice);
+      else if(btChar.writeValueWithResponse)await btChar.writeValueWithResponse(slice);
+      else await btChar.writeValue(slice);
+      i+=slice.length;
+      await new Promise(r=>setTimeout(r,chunk>20?18:10));
+    }catch(e){
+      if(chunk>20){chunk=20;}
+      else throw e;
+    }
+  }
+}
+async function sendCanvasBT(c){
+  const ctx=c.getContext('2d'),w=c.width,h=c.height,wb=w>>3;
+  const img=ctx.getImageData(0,0,w,h).data;
+  await btWrite(new Uint8Array([0x1b,0x40]));
+  const band=128;
+  for(let y0=0;y0<h;y0+=band){
+    const bh=Math.min(band,h-y0),buf=new Uint8Array(8+wb*bh);
+    buf.set([0x1d,0x76,0x30,0x00,wb&255,wb>>8,bh&255,bh>>8],0);
+    for(let y=0;y<bh;y++){
+      const row=y0+y;
+      for(let bx=0;bx<wb;bx++){
+        let byte=0;
+        for(let bit=0;bit<8;bit++){
+          const p=(row*w+bx*8+bit)*4;
+          const lum=0.299*img[p]+0.587*img[p+1]+0.114*img[p+2];
+          if(lum<160)byte|=(0x80>>bit);
+        }
+        buf[8+y*wb+bx]=byte;
+      }
+    }
+    await btWrite(buf);
+  }
+  await btWrite(new Uint8Array([0x1b,0x64,0x05]));
+}
+async function connectBT(){
+  if(btChar){
+    try{btDev&&btDev.gatt&&btDev.gatt.disconnect()}catch(e){}
+    btChar=null;btDev=null;$('btBtn').textContent='ربط طابعة بلوتوث';setPrintStatus('');return;
+  }
+  if(!navigator.bluetooth){
+    setPrintStatus('لربط البلوتوث افتح رابط الموقع (https://) في Chrome أو Edge؛ أو اطبع عبر طابعة النظام.',true);
+    return;
+  }
+  const tStart=performance.now();
+  try{
+    if(navigator.bluetooth.getAvailability && !(await navigator.bluetooth.getAvailability())){
+      setPrintStatus('البلوتوث مغلق أو غير مدعوم في هذا المتصفح. جرّب Chrome/Edge أو اطبع عبر USB.',true);return;
+    }
+    setPrintStatus('اختر طابعة PT-210 أو MTP-II من القائمة…');
+    const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:PT_SERVICES});
+    dev.addEventListener('gattserverdisconnected',()=>{btChar=null;$('btBtn').textContent='ربط طابعة بلوتوث';setPrintStatus('انقطع اتصال الطابعة.',true)});
+    const srv=await dev.gatt.connect();
+    const svcs=await srv.getPrimaryServices();
+    let found=null;
+    for(const s of svcs){
+      try{
+        const chs=await s.getCharacteristics();
+        for(const ch of chs){if(ch.properties.writeWithoutResponse||ch.properties.write){found=ch;break}}
+      }catch(e){}
+      if(found)break;
+    }
+    if(!found){setPrintStatus('لم يتم العثور على قناة طباعة BLE؛ جرّب الطباعة عبر USB.',true);return}
+    btDev=dev;btChar=found;
+    $('btBtn').textContent='بلوتوث متصل ('+(dev.name||'PT-210')+')';
+    setPrintStatus('تم ربط الطابعة بنجاح. جاهزة للطباعة التلقائية!');
+  }catch(e){
+    const fast=(performance.now()-tStart)<600;
+    if(e&&e.name==='NotFoundError'&&!fast)setPrintStatus('');
+    else if(e&&e.name==='NotFoundError')setPrintStatus('المتصفح منع نافذة البلوتوث (تأكد من فتح الموقع في Chrome/Edge عبر https:// أو localhost، وتفعيل البلوتوث).',true);
+    else setPrintStatus('تعذر الربط بالبلوتوث ('+(e&&e.message?e.message:'خطأ')+') — استخدم Chrome/Edge أو USB.',true);
+  }
+}
+async function printStrip(){
+  if(!cur)return;
+  const c=lastCanvas||renderBandCanvas(cur);
+  if(btChar){
+    if(btBusy)return;
+    btBusy=true;$('printBtn').disabled=true;
+    try{setPrintStatus('جاري الطباعة عبر البلوتوث…');await sendCanvasBT(c);setPrintStatus('تمت الطباعة!')}
+    catch(e){setPrintStatus('فشل الإرسال بالبلوتوث، جاري التحويل لطباعة النظام…',true);winPrint()}
+    finally{btBusy=false;$('printBtn').disabled=false}
+  }else{winPrint()}
+}
+/* شريط الطباعة يجب أن يكون ابنًا مباشرًا لـ body، وإلا أخفاه وضع الطباعة مع القسم الذي يحتويه فتخرج الورقة فارغة */
+document.body.appendChild($('printBand'));
+function winPrint(){
+  const c=lastCanvas||renderBandCanvas(cur);
+  /* مقاس الورقة: عرض 58mm وطول على قدر السوار بالضبط */
+  const hmm=Math.ceil(c.height*54/c.width)+4;
+  let ps=$('pageSize');if(!ps){ps=document.createElement('style');ps.id='pageSize';document.head.appendChild(ps)}
+  ps.textContent=`@media print{@page{size:58mm ${hmm}mm;margin:0}}`;
+  document.documentElement.classList.add('printing-band');
+  const cleanup=()=>document.documentElement.classList.remove('printing-band');
+  window.addEventListener('afterprint',cleanup,{once:true});
+  setTimeout(cleanup,60000);
+  window.print();
+}
+$('printBtn').addEventListener('click',printStrip);
+$('btBtn').addEventListener('click',connectBT);
+$('saveStripBtn').addEventListener('click',()=>{
+  if(!cur)return;
+  const c=lastCanvas||renderBandCanvas(cur);
+  const a=document.createElement('a');a.download='lamma-'+code(cur.tk)+'.png';a.href=c.toDataURL('image/png');a.click();
+});
+try{$('autoPrint').checked=localStorage.getItem('lamma-autoprint')==='1'}catch(e){}
+$('autoPrint').addEventListener('change',e=>{try{localStorage.setItem('lamma-autoprint',e.target.checked?'1':'0')}catch(err){}});
+
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';if(io&&!RM)io.observe(el);else el.classList.add('shown')});
 }
 
